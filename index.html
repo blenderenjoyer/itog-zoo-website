@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сибирский Зоопарк - Главная</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">    
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/zoo.png">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+               <img src="photos/logo.png" alt="Логотип зоопарка" class="d-inline-block align-text-top me-2" width="40" height="40">
+                Сибирский Зоопарк
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="animals.html">Животные</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Услуги</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Слайдер (Bootstrap Carousel) -->
+    <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="photos/lion.jpg" class="d-block w-100" alt="Лев в зоопарке">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Король саванны</h5>
+                    <p>Увидьте наших величественных львов</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="photos/penguins.jpg" class="d-block w-100" alt="Пингвины">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Пингвиний мир</h5>
+                    <p>Новое арктическое пространство</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="photos/elephants.jpg" class="d-block w-100" alt="Слоны">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Гиганты природы</h5>
+                    <p>Африканские слоны ждут вас</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="container my-5">
+        <div class="row">
+            <!-- Новости -->
+            <div class="col-md-8">
+                <h2 class="text-success mb-4">Последние новости</h2>
+                <div class="card mb-3">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="photos/panda.jpg" class="img-fluid rounded-start" alt="Новость о панде">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title">Рождение детеныша панды</h5>
+                                <p class="card-text">В нашем зоопарке родился детеныш большой панды. Мама и малыш чувствуют себя отлично!</p>
+                                <p class="card-text"><small class="text-muted">Опубликовано 15 мая 2024</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mb-3">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="photos/tropical.jpg" class="img-fluid rounded-start" alt="Новость о тропиках">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title">Новый павильон "Тропики"</h5>
+                                <p class="card-text">Открылся новый павильон с тропическими птицами и растениями.</p>
+                                <p class="card-text"><small class="text-muted">Опубликовано 10 мая 2024</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Боковая панель -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Часы работы</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><strong>Пн-Пт:</strong> 9:00 - 18:00</li>
+                            <li><strong>Сб-Вс:</strong> 9:00 - 20:00</li>
+                            <li><strong>Кассы закрываются:</strong> за час до закрытия</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-header bg-warning">
+                        <h5 class="mb-0">Сегодня в программе</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>11:00</strong> - Кормление пингвинов</p>
+                        <p><strong>14:00</strong> - Шоу попугаев</p>
+                        <p><strong>16:00</strong> - Обзорная экскурсия</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Сибирский Зоопарк</h5>
+                    <p>Знакомим с животными</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Контакты</h5>
+                    <p>г. Новосибирск, ул. Зоологическая, 12</p>
+                    <p>+7 (343) 123-45-67</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Мы в соцсетях</h5>
+                    <a href="#" class="text-white me-3">VK</a>
+                    <a href="#" class="text-white me-3">Telegram</a>
+                    <a href="#" class="text-white">YouTube</a>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <p>&copy; 2025 Сибирский Зоопарк. Все права защищены.  УЧЕБНЫЙ САЙТ</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Свой JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>

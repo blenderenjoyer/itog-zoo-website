@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги - Сибирский Зоопарк</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/zoo.png">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="photos/logo.png" alt="Логотип зоопарка" class="d-inline-block align-text-top me-2" width="40" height="40">
+                Сибирский Зоопарк
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="animals.html">Животные</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="services.html">Услуги</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <h1 class="text-center mb-5 text-success">Услуги и экскурсии</h1>
+        
+        <div class="row">
+            <!-- Экскурсии -->
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-info text-white">
+                        <h4>Экскурсии</h4>
+                    </div>
+                    <div class="card-body">
+                        <h5>Обзорная экскурсия</h5>
+                        <p>Продолжительность: 2 часа</p>
+                        <p>Стоимость: 500 руб./чел.</p>
+                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                         Забронировать
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Для детей -->
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-warning">
+                        <h4>Детские программы</h4>
+                    </div>
+                    <div class="card-body">
+                        <h5>Клуб "Юный зоолог"</h5>
+                        <p>Возраст: 7-12 лет</p>
+                        <p>Занятия по субботам</p>
+                        <button class="btn btn-warning">Узнать больше</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Таблица цен -->
+        <div class="mt-5">
+            <h3>Цены на билеты</h3>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Категория</th>
+                        <th>Будни</th>
+                        <th>Выходные</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Взрослый</td>
+                        <td>400 руб.</td>
+                        <td>500 руб.</td>
+                    </tr>
+                    <tr>
+                        <td>Детский (5-14 лет)</td>
+                        <td>200 руб.</td>
+                        <td>300 руб.</td>
+                    </tr>
+                    <tr>
+                        <td>Пенсионеры</td>
+                        <td>250 руб.</td>
+                        <td>350 руб.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+<!-- Модальное окно бронирования -->
+<div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">Бронирование экскурсии</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="bookingForm">
+                    <div class="mb-3">
+                        <label for="serviceName" class="form-label">Название экскурсии</label>
+                        <input type="text" class="form-control" id="serviceName" name="service" readonly>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="tourDate" class="form-label">Дата экскурсии *</label>
+                        <input type="date" class="form-control" id="tourDate" required>
+                        <div class="form-text">Выберите желаемую дату</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="peopleCount" class="form-label">Количество человек *</label>
+                        <input type="number" class="form-control" id="peopleCount" min="1" max="20" required>
+                        <div class="form-text">От 1 до 20 человек</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Телефон для связи *</label>
+                        <input type="tel" class="form-control" id="phone" placeholder="79123456789" pattern="[0-9]{11}" required>
+                        <div class="form-text">11 цифр без пробелов и скобок</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">Дополнительные пожелания</label>
+                        <textarea class="form-control" id="notes" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                        <label class="form-check-label" for="agreeTerms">
+                            Я согласен с условиями бронирования *
+                        </label>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">
+                             Забронировать экскурсию
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Футер -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Сибирский Зоопарк</h5>
+                    <p>Знакомим с животными</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Контакты</h5>
+                    <p>г. Новосибирск, ул. Зоологическая, 12</p>
+                    <p>+7 (343) 123-45-67</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Мы в соцсетях</h5>
+                    <a href="#" class="text-white me-3">VK</a>
+                    <a href="#" class="text-white me-3">Telegram</a>
+                    <a href="#" class="text-white">YouTube</a>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <p>&copy; 2025 Сибирский Зоопарк. Все права защищены.  УЧЕБНЫЙ САЙТ</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

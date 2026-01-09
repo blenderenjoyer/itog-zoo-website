@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Животные - Сибирский Зоопарк</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/zoo.png">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="photos/logo.png" alt="Логотип зоопарка" class="d-inline-block align-text-top me-2" width="40" height="40">
+                Сибирский Зоопарк
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="animals.html">Животные</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Услуги</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Галерея животных -->
+    <main class="container my-5">
+        <h1 class="text-center mb-5 text-success">Наши животные</h1>
+        
+        <!-- Фильтры и поиск -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h4 class="mb-3">Фильтровать животных:</h4>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <button class="btn btn-outline-primary filter-btn active" data-filter="all">Все животные</button>
+                    <button class="btn btn-outline-primary filter-btn" data-filter="mammal">Млекопитающие</button>
+                    <button class="btn btn-outline-warning filter-btn" data-filter="bird">Птицы</button>
+                    <button class="btn btn-outline-success filter-btn" data-filter="reptile">Рептилии</button>
+                    <button class="btn btn-outline-danger filter-btn" data-filter="predator">Хищники</button>
+                    <button class="btn btn-outline-info filter-btn" data-filter="herbivore">Травоядные</button>
+                    <button class="btn btn-outline-pink filter-btn" data-filter="aquatic">Водоплавающие</button>
+                </div>
+            </div>
+            
+            <div class="col-md-6 offset-md-3">
+                <div class="input-group">
+                    <input type="text" id="animalSearch" class="form-control" placeholder="Поиск животных по названию или описанию...">
+                    <button class="btn btn-success" onclick="searchAnimals()">Найти</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Карточки животных -->
+        <div class="row" id="animalsContainer">
+            <!-- Первый ряд -->
+            <div class="col-md-4 mb-4">
+                <div class="card animal-card h-100" data-categories="mammal predator">
+                    <img src="photos/amur_tiger.jpg" class="card-img-top" alt="Амурский тигр">
+                    <div class="card-body">
+                        <h5 class="card-title">Амурский тигр</h5>
+                        <p class="card-text">Крупнейший подвид тигра. Обитает на Дальнем Востоке. Находится под угрозой исчезновения.</p>
+                        <span class="badge bg-primary">Млекопитающее</span>
+                        <span class="badge bg-danger">Хищник</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card animal-card h-100" data-categories="bird">
+                    <img src="photos/peacock.jpg" class="card-img-top" alt="Павлин">
+                    <div class="card-body">
+                        <h5 class="card-title">Павлин</h5>
+                        <p class="card-text">Известен своим ярким оперением и красивым хвостом. Родом из Южной Азии.</p>
+                        <span class="badge bg-warning text-dark">Птица</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card animal-card h-100" data-categories="reptile predator">
+                    <img src="photos/crocodile.jpg" class="card-img-top" alt="Крокодил">
+                    <div class="card-body">
+                        <h5 class="card-title">Нильский крокодил</h5>
+                        <p class="card-text">Крупное пресмыкающееся, обитающее в Африке. Один из самых опасных хищников.</p>
+                        <span class="badge bg-success">Рептилия</span>
+                        <span class="badge bg-danger">Хищник</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Второй ряд -->
+            <div class="col-md-4 mb-4">
+                <div class="card animal-card h-100" data-categories="mammal herbivore">
+                    <img src="photos/red_panda.jpg" class="card-img-top" alt="Красная панда">
+                    <div class="card-body">
+                        <h5 class="card-title">Красная панда</h5>
+                        <p class="card-text">Милый зверек, обитающий в горных лесах Азии. Питается в основном бамбуком.</p>
+                        <span class="badge bg-primary">Млекопитающее</span>
+                        <span class="badge bg-info">Травоядное</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card animal-card h-100" data-categories="mammal primate herbivore">
+                    <img src="photos/gorilla.jpg" class="card-img-top" alt="Горилла">
+                    <div class="card-body">
+                        <h5 class="card-title">Горилла</h5>
+                        <p class="card-text">Крупнейший представитель приматов. Обитает в Африке. Питается растениями и фруктами.</p>
+                        <span class="badge bg-primary">Млекопитающее</span>
+                        <span class="badge bg-info">Травоядное</span>
+                        <span class="badge bg-secondary">Примат</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card animal-card h-100" data-categories="reptile predator">
+                    <img src="photos/komodo_dragon.jpg" class="card-img-top" alt="Комодский варан">
+                    <div class="card-body">
+                        <h5 class="card-title">Комодский варан</h5>
+                        <p class="card-text">Крупнейшая ящерица в мире. Обитает в Индонезии. Опасный хищник.</p>
+                        <span class="badge bg-success">Рептилия</span>
+                        <span class="badge bg-danger">Хищник</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Третий ряд -->
+            <div class="col-md-4 mb-4">
+                <div class="card animal-card h-100" data-categories="bird aquatic">
+                    <img src="photos/flamingo.jpg" class="card-img-top" alt="Фламинго">
+                    <div class="card-body">
+                        <h5 class="card-title">Розовый фламинго</h5>
+                        <p class="card-text">Элегантная птица с ярким розовым оперением. Обитает вблизи водоемов.</p>
+                        <span class="badge bg-warning text-dark">Птица</span>
+                        <span class="badge bg-pink">Водоплавающая</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card animal-card h-100" data-categories="mammal predator">
+                    <img src="photos/wolf.jpg" class="card-img-top" alt="Серый волк">
+                    <div class="card-body">
+                        <h5 class="card-title">Серый волк</h5>
+                        <p class="card-text">Хищное млекопитающее семейства псовых. Живет стаями в лесах и степях.</p>
+                        <span class="badge bg-primary">Млекопитающее</span>
+                        <span class="badge bg-danger">Хищник</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card animal-card h-100" data-categories="mammal predator">
+                    <img src="photos/brown_bear.jpg" class="card-img-top" alt="Бурый медведь">
+                    <div class="card-body">
+                        <h5 class="card-title">Бурый медведь</h5>
+                        <p class="card-text">Крупный хищник, обитающий в лесах Северного полушария. Впадает в спячку зимой.</p>
+                        <span class="badge bg-primary">Млекопитающее</span>
+                        <span class="badge bg-danger">Хищник</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Сообщение, если животных не найдено -->
+        <div id="noAnimalsMessage" class="text-center mt-5" style="display: none;">
+            <h4 class="text-muted">Животные не найдены</h4>
+            <p>Попробуйте изменить фильтр или поисковый запрос</p>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Сибирский Зоопарк</h5>
+                    <p>Знакомим с животными</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Контакты</h5>
+                    <p>г. Новосибирск, ул. Зоологическая, 12</p>
+                    <p>+7 (343) 123-45-67</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Мы в соцсетях</h5>
+                    <a href="#" class="text-white me-3">VK</a>
+                    <a href="#" class="text-white me-3">Telegram</a>
+                    <a href="#" class="text-white">YouTube</a>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <p>&copy; 2025 Сибирский Зоопарк. Все права защищены. УЧЕБНЫЙ САЙТ</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    
+    <!-- Стили для кнопок фильтра -->
+    <style>
+        .filter-btn {
+            transition: all 0.3s ease;
+            border-width: 2px;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .filter-btn.active {
+            font-weight: 600;
+        }
+        
+        .filter-btn.active.btn-outline-primary {
+            background-color: #007bff !important;
+            color: white !important;
+            border-color: #007bff !important;
+        }
+        
+        .filter-btn.active.btn-outline-warning {
+            background-color: #ffc107 !important;
+            color: black !important;
+            border-color: #ffc107 !important;
+        }
+        
+        .filter-btn.active.btn-outline-success {
+            background-color: #28a745 !important;
+            color: white !important;
+            border-color: #28a745 !important;
+        }
+        
+        .filter-btn.active.btn-outline-danger {
+            background-color: #dc3545 !important;
+            color: white !important;
+            border-color: #dc3545 !important;
+        }
+        
+        .filter-btn.active.btn-outline-info {
+            background-color: #17a2b8 !important;
+            color: white !important;
+            border-color: #17a2b8 !important;
+        }
+        
+        .filter-btn.active.btn-outline-pink {
+            background-color: #ff69b4 !important;
+            color: white !important;
+            border-color: #ff69b4 !important;
+        }
+        
+        .btn-outline-pink {
+            color: #ff69b4;
+            border-color: #ff69b4;
+        }
+        
+        .btn-outline-pink:hover {
+            background-color: #ff69b4;
+            color: white;
+        }
+        
+        .badge.bg-pink {
+            background-color: #ff69b4 !important;
+            color: white !important;
+        }
+    </style>
+    
+    <script>
+        // Функция для фильтрации животных
+        function filterAnimals(category) {
+            const animalCards = document.querySelectorAll('.animal-card');
+            const noAnimalsMessage = document.getElementById('noAnimalsMessage');
+            let visibleCount = 0;
+            
+            animalCards.forEach(card => {
+                const categories = card.getAttribute('data-categories');
+                
+                if (category === 'all' || categories.includes(category)) {
+                    card.style.display = 'block';
+                    card.parentElement.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                    card.parentElement.style.display = 'none';
+                }
+            });
+            
+            // Показать/скрыть сообщение, если животных не найдено
+            if (visibleCount === 0) {
+                noAnimalsMessage.style.display = 'block';
+            } else {
+                noAnimalsMessage.style.display = 'none';
+            }
+            
+            // Обновить активную кнопку
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+        
+        // Инициализация фильтрации при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    filterAnimals(filter);
+                });
+            });
+            
+            
+            const searchInput = document.getElementById('animalSearch');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        window.searchAnimals();
+                    }
+                });
+            }
+        });
+        
+        // функция поиска
+        window.searchAnimals = function() {
+            const searchTerm = document.getElementById('animalSearch').value.toLowerCase().trim();
+            const animalCards = document.querySelectorAll('.animal-card');
+            const noAnimalsMessage = document.getElementById('noAnimalsMessage');
+            let foundCount = 0;
+            
+            animalCards.forEach(card => {
+                const title = card.querySelector('.card-title').textContent.toLowerCase();
+                const text = card.querySelector('.card-text').textContent.toLowerCase();
+                
+                if (searchTerm === '' || title.includes(searchTerm) || text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    card.parentElement.style.display = 'block';
+                    foundCount++;
+                } else {
+                    card.style.display = 'none';
+                    card.parentElement.style.display = 'none';
+                }
+            });
+            
+            // Показать/скрыть сообщение, если животных не найдено
+            if (foundCount === 0 && searchTerm !== '') {
+                noAnimalsMessage.style.display = 'block';
+            } else {
+                noAnimalsMessage.style.display = 'none';
+            }
+            
+            if (searchTerm && foundCount > 0) {
+                // Показать уведомление в верхней части страницы
+                showSearchNotification(`Найдено животных: ${foundCount}`);
+            }
+        }
+        
+        // Функция для показа уведомления о результатах поиска
+        function showSearchNotification(message) {
+            // Удаляем предыдущее уведомление, если есть
+            const existingNotification = document.querySelector('.search-notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Создаем новое уведомление
+            const notification = document.createElement('div');
+            notification.className = 'search-notification alert alert-info alert-dismissible fade show position-fixed';
+            notification.style.top = '80px';
+            notification.style.right = '20px';
+            notification.style.zIndex = '1050';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Автоматически скрыть через 3 секунды
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

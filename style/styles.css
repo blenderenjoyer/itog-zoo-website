@@ -1,0 +1,522 @@
+/* Основные стили для зоопарка */
+:root {
+    --primary-color: #28a745;
+    --secondary-color: #20c997;
+    --accent-color: #fd7e14;
+}
+
+/* Сброс отступов */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    font-style: normal !important;
+    padding-top: 0 !important;
+}
+
+/* Навигация - НЕ фиксированная, а статичная */
+.navbar {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    background: #28a745 !important;
+    position: relative; /* Меняем fixed на relative */
+    width: 100%;
+    z-index: 1000;
+    padding: 10px 0; /* Уменьшаем padding */
+}
+
+/* КРУПНАЯ и стильная надпись "Сибирский Зоопарк" */
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.8rem !important; /* Уменьшаем размер */
+    color: white !important;
+    letter-spacing: 1.2px;
+    transition: all 0.3s ease;
+    font-family: 'Roboto', sans-serif;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    font-style: normal !important;
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+    height: 50px; /* Фиксируем высоту */
+}
+
+.navbar-brand:hover {
+    color: #e6ffe6 !important;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    transform: scale(1.02);
+}
+
+/* Логотип - уменьшаем */
+.navbar-brand img {
+    width: 45px !important;
+    height: 45px !important;
+    margin-right: 12px !important;
+    border: 2px solid white;
+    border-radius: 50%;
+    padding: 3px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    object-fit: contain;
+}
+
+.navbar-brand:hover img {
+    transform: rotate(10deg) scale(1.05);
+    border-color: #e6ffe6;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+/* Навигационные ссылки - уменьшаем */
+.navbar-nav .nav-link {
+    font-weight: 600;
+    font-size: 1rem; /* Уменьшаем размер */
+    padding: 8px 16px !important;
+    margin: 0 5px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-style: normal !important;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    color: white !important;
+    font-weight: 600;
+}
+
+.navbar-nav .nav-link.active {
+    background-color: white !important;
+    color: #28a745 !important;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    font-weight: 600;
+}
+
+.navbar-toggler {
+    border: 2px solid white;
+    padding: 6px 8px;
+}
+
+.navbar-toggler-icon {
+    width: 25px;
+    height: 25px;
+}
+
+/* Уменьшаем высоту навбара на всех устройствах */
+.navbar-expand-lg {
+    min-height: 60px; /* Минимальная высота навбара */
+}
+
+/* КАРУСЕЛЬ - корректируем отступы */
+#mainCarousel {
+    width: 100%;
+    height: 50vh;
+    min-height: 400px;
+    max-height: 600px;
+    overflow: hidden;
+    position: relative;
+    margin-top: 0; /* Убираем margin-top */
+    margin-bottom: 2rem;
+}
+
+.carousel-inner {
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-item {
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 15px;
+    border-radius: 8px;
+    bottom: 20px;
+    left: 10%;
+    right: 10%;
+    font-style: normal !important;
+}
+
+.carousel-caption h5 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-style: normal !important;
+}
+
+.carousel-caption p {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 0;
+    font-style: normal !important;
+}
+
+/* Основной контент - начинается сразу после навбара */
+main.container {
+    padding-top: 20px !important;
+}
+
+/* Заголовки и текст без курсива */
+h1, h2, h3, h4, h5, h6 {
+    font-style: normal !important;
+    font-weight: 700;
+    margin-top: 0;
+}
+
+p, span, li, td, th, label, input, textarea, button {
+    font-style: normal !important;
+}
+
+.card-title, .card-text, .card-body h5 {
+    font-style: normal !important;
+}
+
+/* Адаптивность для навбара */
+@media (max-width: 1200px) {
+    .navbar-brand {
+        font-size: 1.6rem !important;
+    }
+    
+    .navbar-brand img {
+        width: 42px !important;
+        height: 42px !important;
+    }
+}
+
+@media (max-width: 992px) {
+    .navbar {
+        padding: 8px 0;
+    }
+    
+    .navbar-brand {
+        font-size: 1.4rem !important;
+        height: 45px;
+    }
+    
+    .navbar-brand img {
+        width: 40px !important;
+        height: 40px !important;
+        margin-right: 10px !important;
+        border-width: 2px;
+    }
+    
+    .navbar-nav .nav-link {
+        font-size: 0.95rem;
+        padding: 6px 14px !important;
+        margin: 0 3px;
+    }
+    
+    #mainCarousel {
+        height: 40vh;
+        min-height: 350px;
+        max-height: 500px;
+    }
+    
+    .carousel-caption h5 {
+        font-size: 1.2rem;
+    }
+    
+    .carousel-caption p {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.2rem !important;
+        height: 40px;
+        letter-spacing: 1px;
+    }
+    
+    .navbar-brand img {
+        width: 36px !important;
+        height: 36px !important;
+        margin-right: 8px !important;
+        border-width: 1.5px;
+    }
+    
+    #mainCarousel {
+        height: 35vh;
+        min-height: 250px;
+        max-height: 350px;
+    }
+    
+    .carousel-caption {
+        padding: 10px;
+        bottom: 15px;
+        left: 5%;
+        right: 5%;
+    }
+    
+    .carousel-caption h5 {
+        font-size: 1rem;
+        margin-bottom: 5px;
+    }
+    
+    .carousel-caption p {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar {
+        padding: 6px 0;
+    }
+    
+    .navbar-brand {
+        font-size: 1rem !important;
+        height: 35px;
+        letter-spacing: 0.5px;
+    }
+    
+    .navbar-brand img {
+        width: 32px !important;
+        height: 32px !important;
+        margin-right: 6px !important;
+    }
+    
+    #mainCarousel {
+        height: 30vh;
+        min-height: 200px;
+        max-height: 280px;
+    }
+    
+    .carousel-caption {
+        padding: 8px;
+        bottom: 10px;
+    }
+    
+    .carousel-caption h5 {
+        font-size: 0.8rem;
+    }
+    
+    .carousel-caption p {
+        font-size: 0.7rem;
+    }
+    
+    .navbar-nav .nav-link {
+        font-size: 0.9rem;
+        padding: 5px 12px !important;
+    }
+}
+
+/* Остальные стили остаются без изменений */
+/* Карточки животных */
+.animal-card {
+    transition: transform 0.3s;
+    height: 100%;
+    border: 1px solid #dee2e6;
+}
+
+.animal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.animal-card img {
+    height: 250px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.badge {
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+/* Формы */
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25);
+}
+
+.btn-success {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+/* Футер */
+footer a {
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+/* Карта */
+#map {
+    height: 400px;
+    background-color: #eee;
+    border-radius: 5px;
+}
+
+/* Утилиты */
+.card-img-top {
+    width: 100%;
+}
+
+/* Стили для кастомных уведомлений */
+.custom-notification {
+    animation: slideInRight 0.3s ease-out;
+    font-size: 0.95rem;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.custom-notification .btn-close {
+    padding: 1rem;
+    margin-left: 10px;
+}
+
+/* Анимация для модального окна */
+.modal.fade .modal-dialog {
+    transform: translateY(-50px);
+    transition: transform 0.3s ease-out;
+}
+
+.modal.show .modal-dialog {
+    transform: translateY(0);
+}
+
+/* Стили для форм в модальном окне */
+.modal-content {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.modal-header {
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+}
+
+/* Улучшенные стили для кнопок бронирования */
+.btn-booking {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 10px 25px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.btn-booking:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+/* Адаптивные стили для модального окна */
+@media (max-width: 576px) {
+    .custom-notification {
+        left: 10px;
+        right: 10px;
+        max-width: none;
+    }
+    
+    .modal-dialog {
+        margin: 10px;
+    }
+}
+
+/* Стили для кнопок фильтра */
+.filter-btn {
+    transition: all 0.3s ease;
+    border-width: 2px;
+    font-weight: 500;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.filter-btn.active {
+    font-weight: 600;
+}
+
+.filter-btn.active.btn-outline-primary {
+    background-color: #007bff !important;
+    color: white !important;
+    border-color: #007bff !important;
+}
+
+.filter-btn.active.btn-outline-warning {
+    background-color: #ffc107 !important;
+    color: black !important;
+    border-color: #ffc107 !important;
+}
+
+.filter-btn.active.btn-outline-success {
+    background-color: #28a745 !important;
+    color: white !important;
+    border-color: #28a745 !important;
+}
+
+.filter-btn.active.btn-outline-danger {
+    background-color: #dc3545 !important;
+    color: white !important;
+    border-color: #dc3545 !important;
+}
+
+.filter-btn.active.btn-outline-info {
+    background-color: #17a2b8 !important;
+    color: white !important;
+    border-color: #17a2b8 !important;
+}
+
+.filter-btn.active.btn-outline-pink {
+    background-color: #ff69b4 !important;
+    color: white !important;
+    border-color: #ff69b4 !important;
+}
+
+.btn-outline-pink {
+    color: #ff69b4;
+    border-color: #ff69b4;
+}
+
+.btn-outline-pink:hover {
+    background-color: #ff69b4;
+    color: white;
+}
+
+.badge.bg-pink {
+    background-color: #ff69b4 !important;
+    color: white !important;
+}
+
+/* Сообщение о поиске */
+.search-notification {
+    top: 80px;
+    right: 20px;
+    z-index: 1050;
+}
